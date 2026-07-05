@@ -1,171 +1,136 @@
-import React from 'react';
+"use client";
+
+import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { 
-  Home, Search, Calendar, ShoppingBag, Users, 
-  BookOpen, ShoppingCart, DollarSign, Settings, 
-  Bell, ChevronRight 
-} from 'lucide-react';
+import { BookOpen, Mail, Lock, ArrowRight } from 'lucide-react';
 
-export default function Dashboard() {
+export default function Login() {
+  const router = useRouter();
+  
+  // State untuk menyimpan ketikan user
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+
+  // Fungsi yang dijalankan saat tombol login ditekan
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault(); // Mencegah halaman refresh otomatis
+    
+    // Cek dengan data dummy
+    if (email === 'rani@edutrack.com' && password === '123456') {
+      setErrorMsg(''); // Hapus pesan error jika ada
+      router.push('/dashboard'); // Pindah ke dashboard
+    } else {
+      setErrorMsg('Email atau password salah! Coba rani@edutrack.com dan 123456');
+    }
+  };
+
   return (
-    <div className="flex min-h-screen bg-gray-50 font-sans">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 font-sans p-4">
       
-      {/* SIDEBAR */}
-      <aside className="w-64 bg-white border-r border-gray-100 p-6 hidden md:block">
-        <div className="flex items-center gap-2 mb-8">
-          <div className="w-8 h-8 bg-indigo-600 rounded-md flex items-center justify-center">
-            <BookOpen className="text-white w-5 h-5" />
-          </div>
-          <span className="text-xl font-bold text-gray-900">EduTrack</span>
-        </div>
-
-        <nav className="space-y-6">
-          <div>
-            <p className="text-xs font-semibold text-gray-400 mb-3 uppercase tracking-wider">Main Menu</p>
-            <ul className="space-y-1">
-              <li>
-                <Link href="/" className="flex items-center gap-3 px-3 py-2 bg-indigo-50 text-indigo-700 rounded-lg font-medium">
-                  <Home className="w-5 h-5" /> Dashboard
-                </Link>
-              </li>
-              <li>
-                <Link href="/cari-tutor" className="flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
-                  <Search className="w-5 h-5" /> Cari Tutor
-                </Link>
-              </li>
-              <li>
-                <Link href="/jadwal" className="flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
-                  <Calendar className="w-5 h-5" /> Jadwal Saya
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
-                  <ShoppingBag className="w-5 h-5" /> Pesanan Saya
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
-                  <Users className="w-5 h-5" /> Grup Belajar
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold text-gray-400 mb-3 uppercase tracking-wider">Marketplace</p>
-            <ul className="space-y-1">
-              <li>
-                <Link href="/materi" className="flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
-                  <BookOpen className="w-5 h-5" /> Materi
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
-                  <ShoppingCart className="w-5 h-5" /> Pembelian Saya
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
-                  <DollarSign className="w-5 h-5" /> Jual Materi
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold text-gray-400 mb-3 uppercase tracking-wider">Akun</p>
-            <ul className="space-y-1">
-              <li>
-                <Link href="#" className="flex items-center gap-3 px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg">
-                  <Settings className="w-5 h-5" /> Pengaturan
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </nav>
-      </aside>
-
-      {/* MAIN CONTENT */}
-      <main className="flex-1 p-8">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         
-        {/* Header */}
-        <header className="flex justify-between items-center mb-8">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-            <p className="text-gray-500">Selamat datang kembali, <span className="font-semibold text-gray-900">Rani Aulia</span> 👋</p>
+        <div className="bg-indigo-600 px-8 py-10 text-center">
+          <div className="inline-flex items-center justify-center w-12 h-12 bg-white rounded-xl mb-4 shadow-sm">
+            <BookOpen className="text-indigo-600 w-6 h-6" />
           </div>
-          <div className="flex items-center gap-4">
-            <button className="p-2 text-gray-400 hover:bg-gray-100 rounded-full">
-              <Bell className="w-6 h-6" />
-            </button>
-            <div className="w-10 h-10 bg-gray-300 rounded-full border-2 border-white shadow-sm overflow-hidden">
-               <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Rani" alt="Profile" className="w-full h-full object-cover" />
-            </div>
-          </div>
-        </header>
+          <h1 className="text-2xl font-bold text-white mb-2">Selamat Datang!</h1>
+          <p className="text-indigo-100 text-sm">Masuk ke akun EduTrack kamu untuk melanjutkan belajar.</p>
+        </div>
 
-        {/* Hero Banner */}
-        <div className="bg-indigo-100 rounded-2xl p-8 mb-8 flex items-center justify-between relative overflow-hidden">
-          <div className="z-10 max-w-md">
-            <h2 className="text-2xl font-bold text-indigo-900 mb-2">Belajar lebih efektif bersama tutor terbaik</h2>
-            <p className="text-indigo-700 mb-6">Temukan tutor sesuai kebutuhanmu dan raih prestasi akademik yang lebih tinggi!</p>
+        <div className="p-8">
+          {/* Form onSubmit dihubungkan ke fungsi handleLogin */}
+          <form onSubmit={handleLogin} className="space-y-5">
             
-            <div className="flex bg-white rounded-lg p-1 shadow-sm max-w-sm">
+            {/* Pesan Error (hanya muncul jika salah) */}
+            {errorMsg && (
+              <div className="bg-red-50 text-red-600 text-sm p-3 rounded-lg border border-red-100 text-center">
+                {errorMsg}
+              </div>
+            )}
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">Alamat Email</label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Mail className="h-5 w-5 text-gray-400" />
+                </div>
+                <input 
+                  type="email" 
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)} // Menyimpan ketikan ke state email
+                  placeholder="contoh@email.com" 
+                  className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-gray-50 focus:bg-white transition"
+                  required
+                />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <label className="block text-sm font-medium text-gray-700">Kata Sandi</label>
+                <Link href="#" className="text-xs font-medium text-indigo-600 hover:text-indigo-500">Lupa sandi?</Link>
+              </div>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                  <Lock className="h-5 w-5 text-gray-400" />
+                </div>
+                <input 
+                  type="password" 
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)} // Menyimpan ketikan ke state password
+                  placeholder="••••••••" 
+                  className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-gray-50 focus:bg-white transition"
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center">
               <input 
-                type="text" 
-                placeholder="Cari mata pelajaran atau tutor..." 
-                className="flex-1 px-4 outline-none text-sm"
+                id="remember-me" 
+                type="checkbox" 
+                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
               />
-              <Link href="/cari-tutor" className="bg-indigo-600 text-white px-6 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 transition flex items-center justify-center">
-                Cari Tutor
-              </Link>
+              <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-600">
+                Ingat saya
+              </label>
+            </div>
+
+            {/* Tombol berubah jadi tipe submit */}
+            <button 
+              type="submit" 
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition mt-2"
+            >
+              Masuk Sekarang <ArrowRight className="w-4 h-4" />
+            </button>
+            
+          </form>
+
+          <div className="mt-6 relative">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-gray-200"></div>
+            </div>
+            <div className="relative flex justify-center text-sm">
+              <span className="px-2 bg-white text-gray-500">Atau masuk dengan</span>
             </div>
           </div>
+
+          <button type="button" className="mt-6 w-full flex items-center justify-center gap-3 py-2.5 px-4 border border-gray-200 rounded-xl shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" className="w-5 h-5" />
+            Google
+          </button>
+
+          <p className="mt-8 text-center text-sm text-gray-600">
+            Belum punya akun?{' '}
+            <Link href="#" className="font-bold text-indigo-600 hover:text-indigo-500">
+              Daftar sekarang
+            </Link>
+          </p>
+
         </div>
-
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-          <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
-            <div className="flex items-center gap-2 text-gray-600 mb-4 text-sm font-medium">
-              <Calendar className="w-4 h-4 text-indigo-500" /> Jadwal Mendatang
-            </div>
-            <div className="flex items-baseline gap-1 mb-4">
-              <span className="text-3xl font-bold text-gray-900">2</span>
-              <span className="text-gray-500 text-sm">Sesi</span>
-            </div>
-          </div>
-
-          <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
-            <div className="flex items-center gap-2 text-gray-600 mb-4 text-sm font-medium">
-              <ShoppingBag className="w-4 h-4 text-green-500" /> Pesanan Aktif
-            </div>
-            <div className="flex items-baseline gap-1 mb-4">
-              <span className="text-3xl font-bold text-gray-900">1</span>
-              <span className="text-gray-500 text-sm">Sesi</span>
-            </div>
-          </div>
-
-          <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
-            <div className="flex items-center gap-2 text-gray-600 mb-4 text-sm font-medium">
-              <BookOpen className="w-4 h-4 text-orange-400" /> Materi Favorit
-            </div>
-            <div className="flex items-baseline gap-1 mb-4">
-              <span className="text-3xl font-bold text-gray-900">5</span>
-              <span className="text-gray-500 text-sm">Materi</span>
-            </div>
-          </div>
-
-          <div className="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex flex-col justify-between">
-            <div className="flex items-center gap-2 text-gray-600 mb-4 text-sm font-medium">
-              <DollarSign className="w-4 h-4 text-blue-500" /> Saldo EduPay
-            </div>
-            <div className="mb-4">
-              <span className="text-2xl font-bold text-gray-900">Rp 125.000</span>
-            </div>
-          </div>
-        </div>
-
-      </main>
+      </div>
     </div>
   );
 }
