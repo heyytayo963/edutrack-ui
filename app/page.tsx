@@ -12,17 +12,40 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [isLoading, setIsLoading] = useState(false); // Tambahan state loading biar UI makin mulus
 
   // Fungsi yang dijalankan saat tombol login ditekan
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault(); // Mencegah halaman refresh otomatis
+    setErrorMsg('');
+    setIsLoading(true);
     
-    // Cek dengan data dummy
-    if (email === 'rani@edutrack.com' && password === '123456') {
-      setErrorMsg(''); // Hapus pesan error jika ada
-      router.push('/dashboard'); // Pindah ke dashboard
-    } else {
-      setErrorMsg('Email atau password salah! Coba rani@edutrack.com dan 123456');
+    try {
+      // Mengirim request POST ke API database kita
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        // Simpan data user ke penyimpanan browser (localStorage)
+        localStorage.setItem('user', JSON.stringify(data.data));
+        
+        // Pindah ke dashboard
+        router.push('/dashboard');
+      } else {
+        // Munculkan pesan error dari database jika email/password salah
+        setErrorMsg(data.message);
+      }
+    } catch (error) {
+      setErrorMsg('Gagal terhubung ke server database awan.');
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -40,7 +63,6 @@ export default function Login() {
         </div>
 
         <div className="p-8">
-          {/* Form onSubmit dihubungkan ke fungsi handleLogin */}
           <form onSubmit={handleLogin} className="space-y-5">
             
             {/* Pesan Error (hanya muncul jika salah) */}
@@ -59,7 +81,7 @@ export default function Login() {
                 <input 
                   type="email" 
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)} // Menyimpan ketikan ke state email
+                  onChange={(e) => setEmail(e.target.value)} 
                   placeholder="contoh@email.com" 
                   className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-gray-50 focus:bg-white transition"
                   required
@@ -79,7 +101,7 @@ export default function Login() {
                 <input 
                   type="password" 
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)} // Menyimpan ketikan ke state password
+                  onChange={(e) => setPassword(e.target.value)} 
                   placeholder="••••••••" 
                   className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent bg-gray-50 focus:bg-white transition"
                   required
@@ -98,12 +120,12 @@ export default function Login() {
               </label>
             </div>
 
-            {/* Tombol berubah jadi tipe submit */}
             <button 
               type="submit" 
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition mt-2"
+              disabled={isLoading}
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition mt-2 disabled:opacity-70"
             >
-              Masuk Sekarang <ArrowRight className="w-4 h-4" />
+              {isLoading ? 'Mengecek Data...' : 'Masuk Sekarang'} <ArrowRight className="w-4 h-4" />
             </button>
             
           </form>
